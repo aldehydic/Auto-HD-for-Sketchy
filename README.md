@@ -4,8 +4,8 @@
 
 | Your browser | Download | What to do next |
 | --- | --- | --- |
-| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.6.0/Auto-HD-for-Sketchy-Firefox-1.6.0.xpi) | [Install in Firefox](#firefox) |
-| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.6.0/Auto-HD-for-Sketchy-Chrome-1.6.0.zip) | [Install in Chrome](#chrome) |
+| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.7.0/Auto-HD-for-Sketchy-Firefox-1.7.0.xpi) | [Install in Firefox](#firefox) |
+| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.7.0/Auto-HD-for-Sketchy-Chrome-1.7.0.zip) | [Install in Chrome](#chrome) |
 
 Use the link for your browser above. You can skip GitHub’s green **Code** button and the **Source code** downloads. You still need access to the Sketchy lesson.
 
@@ -32,6 +32,12 @@ This is a manual install for desktop Chrome 111 or newer. No Chrome Web Store ac
 
 To update Chrome later, replace the files in that same folder with the new download, then click the circular reload arrow on the extension card at `chrome://extensions`.
 
+## Changing quality during a lesson
+
+Choose **Auto** or a lower resolution in the player whenever you want. The extension leaves your choice alone for that lesson, even if you switch tabs or the menu rebuilds. The next lesson starts at the highest available quality again. To reapply the highest quality immediately, switch **Prefer highest quality** off and back on.
+
+The extension reacts when the player loads a video or builds its quality menu. It no longer checks quality every 2.5 seconds. The live readout runs only while the popup is open.
+
 ## How do I know it works?
 
 Click the paintbrush while a lesson is playing. The popup shows the current video height and playback state, refreshed every second while open. If the player has selected 720p but is still showing buffered 360p video, the readout stays at 360p until the picture changes.
@@ -42,7 +48,7 @@ Open the video’s quality menu after a few seconds. The highest available resol
 
 ![Light and dark views of the same 556p video](preview.png)
 
-**Video buffering?** Click the puzzle piece in your browser toolbar, open Auto HD for Sketchy, turn off **Prefer highest quality**, then choose **Auto** in the player or reload. Higher resolutions use more data.
+**Video buffering?** Choose **Auto** in the player. To keep automatic selection off for future lessons, turn off **Prefer highest quality** in the extension popup.
 
 **Still on Auto?** Check that the extension has access to the Sketchy site, reload the page and start playback. Some embedded players may be unsupported. [Report a problem](https://github.com/aldehydic/Auto-HD-for-Sketchy/issues) with your browser version and the quality options you see. Leave out account details, course material and lesson links.
 

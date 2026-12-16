@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Auto HD for Sketchy",
-  "version": "1.6.0",
-  "description": "Select the highest available quality on Sketchy and see the current video resolution in a popup that follows your browser theme.",
+  "version": "1.7.0",
+  "description": "Start Sketchy lessons at the highest available quality. Change it anytime and check the live resolution in the popup.",
   "permissions": [
     "storage"
   ],

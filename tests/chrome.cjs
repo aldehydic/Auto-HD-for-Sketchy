@@ -49,12 +49,60 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await p.evaluate(()=>testVideo.remove());
  await status('No visible video','');
  console.log('Passed live video size changes, pause and player removal');
+ // Reuse one player across lessons, as a single-page course does.
+ await p.evaluate(()=>{
+   document.body.innerHTML='<video-js class="video-js" data-video-id="one"><video></video></video-js>';
+   window.mountMenu=()=>{
+     const root=document.querySelector('video-js');
+     root.querySelector('.vjs-quality-menu-wrapper')?.remove();
+     root.insertAdjacentHTML('beforeend','<div class="vjs-quality-menu-wrapper"><div class="vjs-menu-content"></div></div>');
+     const menu=root.querySelector('.vjs-menu-content');
+     for(const q of ['Auto','360p','720p']){
+       const button=document.createElement('button');
+       button.className='vjs-menu-item';
+       button.setAttribute('role','menuitemradio');
+       button.innerHTML='<span class="vjs-menu-item-text">'+q+'</span>';
+       button.onclick=()=>{window.picks.push(q);button.setAttribute('aria-checked','true')};
+       menu.append(button);
+     }
+   };
+   window.picks=[];
+   document.onclick=null;
+ });
+ await p.waitForTimeout(100);
+ await p.evaluate(()=>mountMenu());
+ await p.waitForFunction(()=>picks.length>0);
+ const picks=()=>p.evaluate(()=>window.picks);
+ assert.deepEqual(await picks(),['720p']);
+ await p.getByText('360p',{exact:true}).click();
+ await p.evaluate(()=>{
+   mountMenu();
+   document.querySelector('video').dispatchEvent(new Event('canplay'));
+ });
+ await popup.bringToFront();await p.bringToFront();
+ await p.waitForTimeout(2800);
+ assert.deepEqual(await picks(),['720p','360p']);
+ await p.evaluate(()=>document.querySelector('video-js').setAttribute('data-video-id','two'));
+ await p.waitForFunction(()=>picks.length===3);
+ await p.locator('button').filter({hasText:'Auto'}).press('Enter');
+ await p.evaluate(()=>mountMenu());
+ await p.waitForTimeout(150);
+ assert.deepEqual(await picks(),['720p','360p','720p','Auto']);
+ await p.evaluate(()=>{
+   document.querySelector('video-js').setAttribute('data-video-id','three');
+   mountMenu();
+ });
+ await p.waitForFunction(()=>picks.length===5);
+ await p.evaluate(()=>mountMenu());
+ await p.waitForFunction(()=>picks.length===6);
+ assert.deepEqual((await picks()).slice(-2),['720p','720p']);
+ console.log('Passed delayed menu, manual override, keyboard Auto, rebuild and lesson navigation');
+
  await toggle.uncheck();await popup.waitForFunction(()=>document.querySelector('#hint').textContent.includes('off'));
  await p.reload();await p.waitForTimeout(2800);assert.equal(await p.evaluate(()=>selected),'Auto');
  await toggle.check();await p.bringToFront();await selected();
- await p.evaluate(()=>{document.querySelector('div').remove();document.dispatchEvent(new Event('loadedmetadata'))});
+ await p.evaluate(()=>{document.querySelector('div').remove();const v=document.createElement('video');document.body.append(v);v.dispatchEvent(new Event('loadedmetadata'))});
  await p.waitForFunction(()=>window.hls.nextLevel===1,null,{timeout:4000});
  console.log('Passed Chrome',ctx.browser().version(),'scope, 556p selection, disabled option, preference persistence, re-enable and HLS');
  }finally{await ctx.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
-
