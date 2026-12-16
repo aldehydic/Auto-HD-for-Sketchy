@@ -8,6 +8,10 @@
 <body>
   <header><img src="icon48.png" width="36" height="36" alt=""><h1>Auto HD for Sketchy</h1></header>
   <main>
+    <div id="playback" role="status" aria-atomic="true">
+      <span id="state">Checking video…</span>
+      <strong id="resolution"></strong>
+    </div>
     <label>
       <span>Prefer highest quality</span>
       <input type="checkbox" role="switch" id="enabled" aria-describedby="hint" disabled>
@@ -16,5 +20,6 @@
     <p id="error" role="alert" hidden></p>
   </main>
   <script src="popup.js"></script>
+  <script src="status.js"></script>
 </body>
 </html>

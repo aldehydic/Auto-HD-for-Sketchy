@@ -22,6 +22,33 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await p.goto('https://app.sketchy.com/test');
  const selected=()=>p.waitForFunction(()=>window.selected==='556p',null,{timeout:5000});
  await selected();
+ const status=async (state,value)=>popup.waitForFunction(([s,v])=>
+   document.getElementById('state').textContent===s && document.getElementById('resolution').textContent===v,
+   [state,value],{timeout:7500});
+ await status('No visible video','');
+ await p.evaluate(async()=>{
+   const canvas=document.createElement('canvas');
+   const video=document.createElement('video');
+   video.muted=true;
+   document.body.append(video);
+   window.testVideo=video;
+   window.draw=h=>{
+     canvas.width=Math.round(h*16/9);canvas.height=h;
+     canvas.getContext('2d').fillRect(0,0,canvas.width,h);
+   };
+   draw(360);
+   video.srcObject=canvas.captureStream(15);
+   setInterval(()=>canvas.getContext('2d').fillRect(0,0,10,10),100);
+   await video.play();
+ });
+ await status('Playing','360p');
+ await p.evaluate(()=>draw(556));
+ await status('Playing','556p');
+ await p.evaluate(()=>testVideo.pause());
+ await status('Paused','556p');
+ await p.evaluate(()=>testVideo.remove());
+ await status('No visible video','');
+ console.log('Passed live video size changes, pause and player removal');
  await toggle.uncheck();await popup.waitForFunction(()=>document.querySelector('#hint').textContent.includes('off'));
  await p.reload();await p.waitForTimeout(2800);assert.equal(await p.evaluate(()=>selected),'Auto');
  await toggle.check();await p.bringToFront();await selected();
@@ -30,3 +57,4 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  console.log('Passed Chrome',ctx.browser().version(),'scope, 556p selection, disabled option, preference persistence, re-enable and HLS');
  }finally{await ctx.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

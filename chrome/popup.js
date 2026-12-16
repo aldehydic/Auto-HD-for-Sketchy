@@ -5,8 +5,8 @@ const error = document.getElementById('error');
 function display(enabled) {
   toggle.checked = enabled;
   hint.textContent = enabled
-    ? 'Selects the sharpest option the player offers, even below HD. This can use more data.'
-    : 'Automatic selection is off. Choose Auto in the player or reload the lesson to reset playback.';
+    ? 'Higher quality can use more data.'
+    : 'Selection is off. Choose Auto in the player or reload the lesson to reset playback.';
 }
 
 chrome.storage.local.get({ enabled: true }).then(({ enabled }) => {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Auto HD for Sketchy",
-  "version": "1.5.2",
-  "description": "Automatically select the highest available resolution on supported Sketchy lesson players.",
+  "version": "1.6.0",
+  "description": "Select the highest available quality on Sketchy and see the current video resolution in a popup that follows your browser theme.",
   "permissions": [
     "storage"
   ],
@@ -25,7 +25,8 @@
         "https://*.sketchymedical.com/*"
       ],
       "js": [
-        "preference.js"
+        "preference.js",
+        "report.js"
       ],
       "all_frames": true,
       "run_at": "document_idle",

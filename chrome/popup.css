@@ -14,7 +14,7 @@ body {
 }
 header, label { display: flex; align-items: center; gap: 12px }
 h1 { margin: 0; font-size: 20px; letter-spacing: -.5px }
-main { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line) }
+main { margin-top: 16px }
 label { justify-content: space-between; cursor: pointer; font-weight: 650; font-size: 15px }
 input {
   appearance: none;
@@ -45,3 +45,24 @@ p { margin: 10px 0 0; color: var(--muted) }
   input { appearance: auto }
   input::before { display: none }
 }
+
+#playback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 8px 13px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: light-dark(#e6f2f1, #1c3845);
+}
+#state { display: flex; align-items: center; gap: 8px; font-weight: 550 }
+#state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+#playback[data-state="Playing"] #state::before { background: var(--accent) }
+#resolution { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -.5px }

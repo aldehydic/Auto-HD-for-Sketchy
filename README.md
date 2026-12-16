@@ -4,8 +4,8 @@
 
 | Your browser | Download | What to do next |
 | --- | --- | --- |
-| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.2/Auto-HD-for-Sketchy-Firefox-1.5.2.xpi) | [Install in Firefox](#firefox) |
-| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.2/Auto-HD-for-Sketchy-Chrome-1.5.2.zip) | [Install in Chrome](#chrome) |
+| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.6.0/Auto-HD-for-Sketchy-Firefox-1.6.0.xpi) | [Install in Firefox](#firefox) |
+| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.6.0/Auto-HD-for-Sketchy-Chrome-1.6.0.zip) | [Install in Chrome](#chrome) |
 
 Use the link for your browser above. You can skip GitHub’s green **Code** button and the **Source code** downloads. You still need access to the Sketchy lesson.
 
@@ -18,6 +18,8 @@ Use the link for your browser above. You can skip GitHub’s green **Code** butt
 3. Allow access to the Sketchy sites when prompted. Reload your lesson and press Play.
 
 ## Chrome
+
+> 🦀 “You’ll never get me five dollars, Google! Ag ag ag ag!”
 
 This is a manual install for desktop Chrome 111 or newer. No Chrome Web Store account or programming tools needed.
 
@@ -32,9 +34,13 @@ To update Chrome later, replace the files in that same folder with the new downl
 
 ## How do I know it works?
 
+Click the paintbrush while a lesson is playing. The popup shows the current video height and playback state, refreshed every second while open. If the player has selected 720p but is still showing buffered 360p video, the readout stays at 360p until the picture changes.
+
 Open the video’s quality menu after a few seconds. The highest available resolution should be selected. Some lessons top out below HD. The extension cannot create higher resolutions, unlock lessons or download videos.
 
-![Toolbar switch in light and dark themes](preview.png)
+**One popup, two themes.** It follows your browser’s light or dark appearance automatically. Both examples below show the same 556p playback with the switch on.
+
+![Light and dark views of the same 556p video](preview.png)
 
 **Video buffering?** Click the puzzle piece in your browser toolbar, open Auto HD for Sketchy, turn off **Prefer highest quality**, then choose **Auto** in the player or reload. Higher resolutions use more data.
 
@@ -42,7 +48,7 @@ Open the video’s quality menu after a few seconds. The highest available resol
 
 ## Privacy
 
-The extension reads video controls on Sketchy pages under sketchy.com and sketchymedical.com and saves one on/off setting locally. It makes no network requests of its own and includes no tracking or analytics.
+The extension reads video controls on Sketchy pages under sketchy.com and sketchymedical.com and saves one on/off setting locally. Playback status and resolution stay in the browser and are never saved. It makes no network requests of its own and includes no tracking or analytics.
 
 ## For developers
 

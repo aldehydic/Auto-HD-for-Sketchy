@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Auto HD for Sketchy",
-  "version": "1.5.2",
-  "description": "Automatically select the highest available resolution on supported Sketchy lesson players.",
+  "version": "1.6.0",
+  "description": "Select the highest available quality on Sketchy and see the current video resolution in a popup that follows your browser theme.",
   "permissions": [
     "storage"
   ],
@@ -17,7 +17,8 @@
         "https://*.sketchymedical.com/*"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "report.js"
       ],
       "all_frames": true,
       "run_at": "document_idle"
@@ -29,8 +30,8 @@
     "default_icon": {
       "16": "icon.svg",
       "32": "icon.svg",
-      "96": "icon.svg",
-      "48": "icon.svg"
+      "48": "icon.svg",
+      "96": "icon.svg"
     }
   },
   "browser_specific_settings": {
@@ -50,7 +51,7 @@
   "icons": {
     "16": "icon.svg",
     "32": "icon.svg",
-    "96": "icon.svg",
-    "48": "icon.svg"
+    "48": "icon.svg",
+    "96": "icon.svg"
   }
 }
