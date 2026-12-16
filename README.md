@@ -4,12 +4,14 @@
 
 | Your browser | Download | What to do next |
 | --- | --- | --- |
-| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.1/Auto-HD-for-Sketchy-1.5.1.xpi) | [Install in Firefox](#firefox) |
-| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/chrome-v1.5.1/Auto-HD-for-Sketchy-Chrome-1.5.1.zip) | [Install in Chrome](#chrome) |
+| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.1/Auto-HD-for-Sketchy-Firefox-1.5.1.xpi) | [Install in Firefox](#firefox) |
+| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.1/Auto-HD-for-Sketchy-Chrome-1.5.1.zip) | [Install in Chrome](#chrome) |
 
 Use the link for your browser above. You can skip GitHub’s green **Code** button and the **Source code** downloads. You still need access to the Sketchy lesson.
 
 ## Firefox
+
+[Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/6ac0f2b1959c45a49089/) — pending Mozilla review. The page may be unavailable until approval. You can install the Mozilla-signed Firefox download above now.
 
 1. Click **Download for Firefox** above in Firefox 140 or newer.
 2. If Firefox asks to install the extension, click **Add**. If it saves the file instead, type `about:addons` in the address bar, press Enter, click the gear → **Install Add-on From File**, and choose the downloaded **.xpi** file. Open the .xpi directly without extracting it.
