@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Auto HD for Sketchy settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img src="icon48.png" width="36" height="36" alt=""><h1>Auto HD for Sketchy</h1></header>
+  <main>
+    <label>
+      <span>Prefer highest quality</span>
+      <input type="checkbox" role="switch" id="enabled" aria-describedby="hint" disabled>
+    </label>
+    <p id="hint" role="status">Loading your preference…</p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <footer>Independent extension for Sketchy lessons.<br>No affiliation with Sketchy.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

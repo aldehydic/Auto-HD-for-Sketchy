@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Auto HD for Sketchy",
+  "version": "1.5.1",
+  "description": "Automatically select the highest available resolution on supported Sketchy lesson players. Unofficial and independent.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sketchy.com/*",
+        "https://*.sketchymedical.com/*"
+      ],
+      "js": [
+        "player.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.sketchy.com/*",
+        "https://*.sketchymedical.com/*"
+      ],
+      "js": [
+        "preference.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_title": "Auto HD for Sketchy settings",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "minimum_chrome_version": "111"
+}
