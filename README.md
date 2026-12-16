@@ -4,8 +4,8 @@
 
 | Your browser | Download | What to do next |
 | --- | --- | --- |
-| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.1/Auto-HD-for-Sketchy-Firefox-1.5.1.xpi) | [Install in Firefox](#firefox) |
-| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.1/Auto-HD-for-Sketchy-Chrome-1.5.1.zip) | [Install in Chrome](#chrome) |
+| Firefox on a computer | [**Download for Firefox (.xpi)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.2/Auto-HD-for-Sketchy-Firefox-1.5.2.xpi) | [Install in Firefox](#firefox) |
+| Chrome on a computer | [**Download for Chrome (.zip)**](https://github.com/aldehydic/Auto-HD-for-Sketchy/releases/download/v1.5.2/Auto-HD-for-Sketchy-Chrome-1.5.2.zip) | [Install in Chrome](#chrome) |
 
 Use the link for your browser above. You can skip GitHub’s green **Code** button and the **Source code** downloads. You still need access to the Sketchy lesson.
 
@@ -54,4 +54,4 @@ Firefox source is in `auto-hd-for-sketchy/`. Chrome source is in `chrome/`. Both
 
 For the Chrome smoke test, install playwright-core and its Chromium browser, then run `node tests/chrome.cjs`. The test uses a temporary profile and simulated lesson pages. Live course compatibility can vary.
 
-Independent project, unaffiliated with Sketchy. [MIT license](LICENSE).
+[MIT license](LICENSE).

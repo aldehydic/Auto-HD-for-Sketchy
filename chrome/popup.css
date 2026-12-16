@@ -14,7 +14,7 @@ body {
 }
 header, label { display: flex; align-items: center; gap: 12px }
 h1 { margin: 0; font-size: 20px; letter-spacing: -.5px }
-main { margin: 16px 0 13px; padding: 16px 0; border-block: 1px solid var(--line) }
+main { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line) }
 label { justify-content: space-between; cursor: pointer; font-weight: 650; font-size: 15px }
 input {
   appearance: none;
@@ -41,7 +41,6 @@ input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 input:disabled { opacity: .6 }
 p { margin: 10px 0 0; color: var(--muted) }
 #error { color: light-dark(#a42717,#ffac9e) }
-footer { font-size: 12px; color: var(--muted) }
 @media (forced-colors: active) {
   input { appearance: auto }
   input::before { display: none }
